@@ -1,0 +1,300 @@
+/* Align each light to the original illustration, including after rotation. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  overflow-wrap: break-word;
+}
+header {
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+.scene {
+  align-self: center;
+  mask-image: linear-gradient(90deg, transparent, #000 15%);
+}
+#music {
+  top: calc(18px + var(--safe-top));
+  right: max(18px, env(safe-area-inset-right));
+  min-height: 44px;
+  min-width: 44px;
+}
+.hero h1 {
+  line-height: 1.06;
+}
+.action {
+  max-width: 100%;
+  min-height: 48px;
+}
+.action svg {
+  flex: none;
+}
+.back {
+  padding: 14px;
+  min-height: 44px;
+}
+.clock {
+  gap: clamp(6px, 3vw, 40px);
+  font-variant-numeric: tabular-nums;
+}
+.clock div {
+  min-width: 0;
+  flex: 1;
+  max-width: 128px;
+}
+.clock span {
+  font-size: clamp(11px, 1vw, 14px);
+  letter-spacing: 0.095em;
+}
+#location {
+  padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-aspect-ratio: 6/5) and (max-aspect-ratio: 16/9) {
+  .scene {
+    bottom: 0;
+    mask-image: linear-gradient(transparent, #000 13%);
+  }
+}
+@media (min-aspect-ratio: 2/1) {
+  .hero {
+    width: calc(100% - 105svh);
+    padding-inline: 3%;
+  }
+}
+@media (max-width: 920px), (max-height: 560px) {
+  #music {
+    padding: 10px;
+    top: calc(10px + var(--safe-top));
+    right: max(12px, env(safe-area-inset-right));
+  }
+  #music span {
+    display: none;
+  }
+  .star {
+    font-size: 32px;
+    margin-bottom: 9px;
+  }
+  .label {
+    font-size: 12px;
+    gap: 12px;
+  }
+  .action {
+    margin-top: 24px;
+    padding: 14px 21px;
+    font-size: 12px;
+  }
+}
+/* Keep portrait text in normal flow. The second row reserves the snowy scene. */
+@media (max-aspect-ratio: 6/5), (max-width: 639px) {
+  header {
+    --art: min(174vw, max(102vw, 106svh));
+    grid-template-rows: minmax(auto, 1fr) calc(var(--art) * 0.49);
+    align-items: center;
+  }
+  .hero {
+    width: 100%;
+    margin: 0;
+    padding: calc(48px + var(--safe-top)) 4% 8px;
+  }
+  .scene {
+    bottom: 0;
+    right: -1%;
+    width: var(--art);
+    mask-image: linear-gradient(transparent, #000 18%);
+    translate: none !important;
+  }
+  h1 {
+    font-size: min(13.6vw, 8.6svh, 92px);
+    margin: 17px 0 21px;
+  }
+  .hero .date {
+    gap: 12px;
+    font-size: clamp(19px, 4.7vw, 29px);
+  }
+  .hero .action {
+    margin-top: 24px;
+  }
+  .hero .star {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+}
+@media (min-width: 520px) and (min-aspect-ratio: 5/4) and (max-height: 510px) {
+  header {
+    grid-template-rows: auto;
+  }
+  .scene {
+    width: min(102.4%, 210svh);
+    bottom: auto;
+    align-self: center;
+    mask-image: linear-gradient(90deg, transparent, #000 14%);
+  }
+  .hero {
+    width: 50%;
+    margin-right: auto;
+    padding: calc(14px + var(--safe-top)) 1% 14px
+      max(2%, env(safe-area-inset-left));
+  }
+  .hero h1 {
+    font-size: min(6.6vw, 12svh);
+    margin: 10px 0 13px;
+  }
+  .hero .date {
+    font-size: clamp(16px, 2.6vw, 21px);
+    gap: 6px;
+  }
+  .hero .star {
+    display: none;
+  }
+  .hero .label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+  .hero .action {
+    margin-top: 16px;
+    min-height: 44px;
+    padding: 11px 16px;
+    font-size: 11px;
+  }
+  header svg.flight {
+    top: 3%;
+    width: 92px;
+  }
+}
+@media (max-width: 760px) {
+  #invitation {
+    padding-block: 86px 65px;
+  }
+  #invitation .bow {
+    top: 50px;
+  }
+  #invitation:after {
+    top: 60px;
+  }
+  .paper {
+    padding: 50px clamp(9px, 3vw, 21px) 26px;
+  }
+  .paper h2,
+  #location h2,
+  #wishes h2 {
+    font-size: clamp(35px, 9.3vw, 56px);
+    line-height: 1.06;
+  }
+  .paper p,
+  #wishes p,
+  #location p {
+    font-size: clamp(20px, 4.5vw, 25px);
+  }
+  .clock {
+    gap: 4px;
+    margin-top: 26px;
+  }
+  .clock strong {
+    font-size: clamp(36px, 10vw, 54px);
+  }
+  .clock span {
+    letter-spacing: 0.03em;
+  }
+  .paper nav a {
+    padding-inline: 8px;
+  }
+  .memory {
+    padding-inline: max(
+      5vw,
+      env(safe-area-inset-left),
+      env(safe-area-inset-right)
+    );
+  }
+  .memory figure {
+    width: min(75vw, 350px, 55svh);
+  }
+  .caption h2 {
+    font-size: clamp(31px, 11.4cqi, 54px);
+  }
+  .memory blockquote {
+    font-size: clamp(19px, 7.25cqi, 31px);
+  }
+  #wishes .label {
+    letter-spacing: 0.11em;
+    gap: 8px;
+  }
+  .baubles {
+    gap: clamp(13px, 5vw, 32px);
+  }
+  #gift {
+    min-height: 6em;
+  }
+  #location {
+    padding-top: 60px;
+  }
+}
+@media (max-width: 374px) {
+  .paper nav a {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .clock:has(div) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 6px;
+  }
+  .clock div {
+    width: 100%;
+    max-width: none;
+  }
+  .clock span {
+    letter-spacing: 0.1em;
+  }
+  .action {
+    font-size: 11px;
+    padding-inline: 15px;
+  }
+  .hero .date {
+    font-size: 18px;
+    gap: 8px;
+  }
+  .hero h1 {
+    font-size: 13vw;
+  }
+  .baubles span {
+    width: 21vw;
+  }
+}
+@media (max-width: 300px) {
+  .hero .date,
+  .baubles {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .baubles {
+    row-gap: 48px;
+  }
+}
+@media (max-height: 510px) and (min-width: 520px) and (min-aspect-ratio: 5/4) {
+  .hero h1 {
+    font-size: min(6.25vw, 12svh);
+  }
+  .hero .date {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .memory {
+    padding-inline: 4.5%;
+  }
+  .memory .spread {
+    gap: 4%;
+  }
+  .memory h2 {
+    font-size: 11.5cqi;
+  }
+}
+@media (hover: none) {
+  .action:hover,
+  #music:hover,
+  .tree:hover svg {
+    transform: none;
+  }
+}

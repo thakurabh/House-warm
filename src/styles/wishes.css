@@ -1,0 +1,217 @@
+.welcome,
+.signoff {
+  display: block;
+  margin: auto;
+  text-wrap: balance;
+}
+.welcome {
+  max-width: 43ch;
+}
+.signoff {
+  margin-top: 14px;
+  font-style: italic;
+  color: #93202a;
+}
+.memory figure {
+  position: relative;
+}
+.artwork {
+  position: absolute;
+  inset: clamp(7px, 1vw, 13px);
+  bottom: clamp(18px, 2vw, 30px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.artwork i {
+  position: absolute;
+  opacity: 0;
+  background: #fff6bf;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 3px #ffd171ba;
+  width: 6px;
+  height: 6px;
+}
+#lake .artwork i {
+  width: 8%;
+  height: 2px;
+  background: white;
+  box-shadow: 0 0 6px #fff;
+}
+#city .artwork i,
+#tulips .artwork i {
+  width: 11px;
+  height: 17px;
+  background: linear-gradient(45deg, #f2b331, #b6761c);
+  border-radius: 100% 0 100% 0;
+  box-shadow: none;
+}
+#tulips .artwork i {
+  background: linear-gradient(45deg, #e53c58, #ffbcc0);
+  border-radius: 0 90% 30% 90%;
+}
+#doorstep .artwork i {
+  width: 8px;
+  height: 8px;
+  filter: blur(2px);
+}
+#wishes {
+  background: radial-gradient(ellipse at top, #862c38, #51141d 82%);
+  color: #fff9e8;
+  padding: clamp(55px, 6vw, 90px) 5vw 45px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#wishes .label {
+  color: #f2cf8b;
+  letter-spacing: 0.16em;
+}
+#wishes h2 {
+  font-size: clamp(40px, 5vw, 72px);
+  max-width: 23ch;
+}
+.baubles {
+  display: flex;
+  gap: clamp(18px, 5vw, 72px);
+  margin: 38px auto 18px;
+}
+.baubles button {
+  font:
+    italic clamp(21px, 2vw, 29px) C,
+    Georgia;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.baubles button:focus-visible {
+  outline: 2px solid gold;
+  outline-offset: 7px;
+}
+.baubles span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(68px, 20vw, 104px);
+  aspect-ratio: 1;
+  border: 1px solid #eacd8b;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 22%, #548570, #174637 55%, #08271c);
+  box-shadow:
+    inset 0 0 0 5px #ffffff0d,
+    0 9px 15px #29020e66;
+  color: #fff1c4;
+  font: clamp(32px, 5vw, 54px) Georgia;
+  margin: 12px auto 13px;
+  transform-origin: 50% -22px;
+  transition: scale 0.4s;
+}
+.baubles button:nth-child(2) span {
+  background: radial-gradient(circle at 30% 22%, #eac584, #ac651f 60%, #67320d);
+}
+.baubles button:last-child span {
+  background: radial-gradient(circle at 30% 22%, #de737a, #a21e33 55%, #57091a);
+}
+.baubles span:before,
+.baubles span:after {
+  content: "";
+  position: absolute;
+  background: #eacd8b;
+  bottom: 100%;
+  width: 16%;
+  height: 8px;
+  border-radius: 2px;
+}
+.baubles span:after {
+  width: 1px;
+  height: 33px;
+}
+.baubles button:is(:hover, [aria-pressed="true"]) span {
+  scale: 1.08;
+  box-shadow: 0 0 26px #ffcb7177;
+}
+#gift {
+  max-width: 42ch;
+  min-height: 4.2em;
+  display: grid;
+  place-items: center;
+  font-style: italic;
+  color: #ffe2ad;
+  text-wrap: balance;
+}
+#gift:empty:before {
+  content: "✧   ✦   ✧";
+  white-space: pre;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .in-view .artwork i {
+    animation: glow 3s ease-in-out calc(0.7s + var(--n) * 0.52s) infinite;
+  }
+  #lake .in-view i {
+    animation-name: water;
+  }
+  :is(#city, #tulips) .in-view i {
+    animation-name: petal;
+    animation-duration: 6s;
+  }
+  #doorstep .in-view i {
+    animation-name: mote;
+    animation-duration: 5s;
+  }
+  #wishes.in-view h2 {
+    animation: rise 0.8s backwards;
+  }
+  .in-view .baubles span {
+    animation: swing 3.6s ease-in-out infinite alternate;
+  }
+  .in-view .baubles button:nth-child(2) span {
+    animation-delay: -2s;
+  }
+  .in-view .baubles button:last-child span {
+    animation-delay: -4s;
+  }
+  @keyframes glow {
+    50% {
+      opacity: 0.84;
+      transform: scale(1.45);
+    }
+  }
+  @keyframes water {
+    0% {
+      transform: scaleX(0.1);
+    }
+    50% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateX(18px) scaleX(0.3);
+    }
+  }
+  @keyframes petal {
+    0% {
+      transform: rotate(20deg);
+    }
+    40% {
+      opacity: 0.86;
+      transform: translate(22px, 43px) rotate(150deg);
+    }
+    100% {
+      transform: translate(-12px, 125px) rotate(300deg);
+    }
+  }
+  @keyframes mote {
+    50% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translate(14px, -58px);
+    }
+  }
+  @keyframes swing {
+    from {
+      transform: rotate(-4deg);
+    }
+    to {
+      transform: rotate(4deg);
+    }
+  }
+}
