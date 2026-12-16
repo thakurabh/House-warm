@@ -14,3 +14,5 @@ export const event = {
   description:
     "You're invited to our first Christmas in our new home. Come make it feel like home.",
 };
+
+export const eventNameParts = event.name.split(" & ");

@@ -2,7 +2,7 @@ import { useRef, useEffect, useState } from "react";
 import Snow from "./Snow";
 import { motion, sparkle } from "./effects";
 import { fly } from "./sleigh";
-import { event } from "./event";
+import { event, eventNameParts } from "./event";
 const lights = [
   [0.47, 0.59],
   [0.703, 0.163],
@@ -95,7 +95,10 @@ export default function Hero() {
           </div>
           <div className="label">You're invited</div>
           <h1>
-            Housewarming <em>&amp; Christmas Party</em>
+            {eventNameParts[0]}
+            {eventNameParts.length > 1 && (
+              <em>&amp; {eventNameParts.slice(1).join(" & ")}</em>
+            )}
           </h1>
           <div className="date">
             {event.dateLabel} <b>✦</b> {event.timeLabel}
@@ -122,7 +125,10 @@ export default function Hero() {
           <div className="lid"></div>
           <div className="letter">
             <span className="event-name">
-              Housewarming <i>Party</i>
+              {eventNameParts[0]}{" "}
+              {eventNameParts.length > 1 && (
+                <i>&amp; {eventNameParts.slice(1).join(" & ")}</i>
+              )}
             </span>
             <span className="event-day">25 December</span>
           </div>

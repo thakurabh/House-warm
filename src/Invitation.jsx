@@ -3,14 +3,30 @@ import { motion, sparkle } from "./effects";
 import { event } from "./event";
 const eventTime = Date.parse(event.start);
 const secondsLeft = () => Math.floor((eventTime - Date.now()) / 1000);
+const calendarTimestamp = (date) =>
+  date
+    .toISOString()
+    .replace(/[-:]/g, "")
+    .replace(/\.\d{3}/, "");
+const calendarEnd = new Date(eventTime + event.durationHours * 60 * 60 * 1000);
+const googleCalendarUrl =
+  "https://calendar.google.com/calendar/render?" +
+  new URLSearchParams({
+    action: "TEMPLATE",
+    text: event.name,
+    dates: `${calendarTimestamp(new Date(eventTime))}/${calendarTimestamp(calendarEnd)}`,
+    details: event.description,
+    location: event.address,
+  });
 function Digit({ value, label }) {
   const ref = useRef(null);
   useEffect(() => {
-    if (!motion.matches)
-      ref.current.animate(
-        [{ transform: "rotateX(55deg)", opacity: 0.45 }, {}],
-        350,
-      );
+    if (motion.matches) return;
+    const animation = ref.current.animate(
+      [{ transform: "rotateX(55deg)", opacity: 0.45 }, {}],
+      350,
+    );
+    return () => animation.cancel();
   }, [value]);
   return (
     <div>
@@ -26,9 +42,13 @@ function Countdown() {
     return () => clearInterval(id);
   }, []);
   return (
-    <div className="clock" role="timer" aria-label="Time until the party">
+    <div
+      className="clock"
+      role="timer"
+      aria-label={t > 0 ? `Time until ${event.name}` : event.name}
+    >
       {t <= 0
-        ? t > -28800
+        ? t > -event.durationHours * 60 * 60
           ? "Merry Christmas!"
           : "Thank you for celebrating with us!"
         : ["Days", "Hours", "Minutes", "Seconds"].map((label, i) => (
@@ -79,7 +99,13 @@ export default function Invitation() {
         </p>
         <a
           className="action"
-          onClick={(e) => sparkle(e.currentTarget, 26)}
+          onClick={(e) => {
+            sparkle(e.currentTarget, 26);
+            if (/Android/i.test(navigator.userAgent)) {
+              e.preventDefault();
+              window.location.assign(googleCalendarUrl);
+            }
+          }}
           href="party.ics"
           download
         >

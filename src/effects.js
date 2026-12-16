@@ -97,6 +97,7 @@ export function useReveals() {
     observe(".memory figure,#wishes", 0, (n, v) =>
       n.classList.toggle("in-view", v),
     );
+    observe("#playlist", 0, (n, v) => n.classList.toggle("in-view", v));
     observe(
       "#invitation",
       0.35,
